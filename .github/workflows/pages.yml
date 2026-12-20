@@ -1,0 +1,48 @@
+name: Deploy Dindo Nina to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch game assets once and commit them to the repo
+        run: |
+          if [ ! -f assets/pack-01.mp3 ]; then
+            mkdir -p assets
+            while read -r url path; do
+              curl -fsSL --retry 3 -o "$path" "$url"
+            done < assets-list.txt
+            ls assets | wc -l
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets
+            git commit -m "Add Dindo Nina game assets"
+            git push
+          fi
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp index.html game.html manifest.webmanifest icon.svg .nojekyll _site/
+          cp -r assets _site/
+          du -sh _site
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
