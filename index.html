@@ -1,16 +1,1 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><meta name="theme-color" content="#ffb703"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dindo &amp; Nina"><title>Dindo &amp; Nina — تجربة خاصة</title>
-<style>body{font-family:system-ui,sans-serif;background:#241b4d;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}main{text-align:center;padding:24px;max-width:340px;width:100%}h1{font-size:28px}input{font-size:22px;padding:14px;border-radius:14px;border:0;width:100%;box-sizing:border-box;text-align:center}button{font-size:22px;padding:14px 28px;border-radius:14px;border:0;background:#ffb703;color:#241b4d;font-weight:700;margin-top:14px;width:100%}p{opacity:.85}#err{color:#ff8fa3;min-height:24px}</style></head>
-<body><main><h1>🐉 Dindo &amp; Nina</h1><p>رابط تجربة خاص — اكتب كلمة السر</p>
-<input id="pw" type="password" autocomplete="off" placeholder="كلمة السر">
-<button id="go">دخول</button><p id="err"></p></main>
-<script>
-async function goLandscape(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){try{await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(e){await document.documentElement.requestFullscreen();}}}catch(e){}try{await screen.orientation.lock('landscape');}catch(e){}}
-async function check(){const v=document.getElementById('pw').value.trim();
-const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
-const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-if(hex==='f98e15ccb93f21cb68c9455f28b834939c6163c6dd57a1f29381465a658dbf09'){sessionStorage.setItem('dn-trial','1');await goLandscape();location.href='game.html';}
-else document.getElementById('err').textContent='كلمة السر غير صحيحة';}
-document.getElementById('go').onclick=check;
-document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')check();});
-if(sessionStorage.getItem('dn-trial')==='1')location.href='game.html';
-</script></body></html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icon.svg"><meta name="theme-color" content="#ffb703"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dindo &amp; Nina"><title>Dindo &amp; Nina</title><meta http-equiv="refresh" content="0;url=game.html"><style>body{font-family:system-ui,sans-serif;background:#8fd8ff;margin:0}</style></head><body><script>location.replace('game.html');</script></body></html>
