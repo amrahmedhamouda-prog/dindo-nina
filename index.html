@@ -4,10 +4,11 @@
 <input id="pw" type="password" autocomplete="off" placeholder="كلمة السر">
 <button id="go">دخول</button><p id="err"></p></main>
 <script>
+async function goLandscape(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){try{await document.documentElement.requestFullscreen({navigationUI:'hide'});}catch(e){await document.documentElement.requestFullscreen();}}}catch(e){}try{await screen.orientation.lock('landscape');}catch(e){}}
 async function check(){const v=document.getElementById('pw').value.trim();
 const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
 const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-if(hex==='f98e15ccb93f21cb68c9455f28b834939c6163c6dd57a1f29381465a658dbf09'){sessionStorage.setItem('dn-trial','1');location.href='game.html';}
+if(hex==='f98e15ccb93f21cb68c9455f28b834939c6163c6dd57a1f29381465a658dbf09'){sessionStorage.setItem('dn-trial','1');await goLandscape();location.href='game.html';}
 else document.getElementById('err').textContent='كلمة السر غير صحيحة';}
 document.getElementById('go').onclick=check;
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')check();});
